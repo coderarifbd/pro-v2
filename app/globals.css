@@ -1,0 +1,239 @@
+@import "tailwindcss";
+
+@view-transition {
+  navigation: auto;
+}
+
+@theme inline {
+  /* Color tokens — strictly the 6 approved colors */
+  --color-page: #edf0ee;
+  --color-tile: #ffffff;
+  --color-ink: #10261e;
+  --color-muted: #4b5f57;
+  --color-green: #1d6b4c;
+  --color-mint: #cfe0d6;
+
+  /* Typography */
+  --font-sans: var(--font-instrument-sans), "Instrument Sans", system-ui, -apple-system, sans-serif;
+
+  /* Radii */
+  --radius-tile: 28px;
+  --radius-header: 24px;
+  --radius-button: 16px;
+  --radius-button-sm: 14px;
+
+  /* Spacing */
+  --spacing-tile-gap: 20px;
+  --spacing-section: 76px;
+  --spacing-container: 1400px;
+}
+
+:root {
+  --page: #edf0ee;
+  --tile: #ffffff;
+  --ink: #10261e;
+  --muted: #4b5f57;
+  --green: #1d6b4c;
+  --mint: #cfe0d6;
+}
+
+html {
+  background-color: var(--page);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--page);
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1.5;
+  font-weight: 400;
+  margin: 0;
+  overflow-x: clip;
+}
+
+/* Type scale utilities matching PORTFOLIO_PROMPT.md Section 3 */
+.text-h1 {
+  font-size: clamp(42px, 5.6vw, 80px);
+  font-weight: 600;
+  line-height: 1.03;
+  letter-spacing: -0.04em;
+}
+
+.text-h2 {
+  font-size: clamp(32px, 3.4vw, 48px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.text-tile-title {
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.text-intro {
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.text-body {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.text-menu {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+/* Tile spacing utilities */
+.tile-lg {
+  padding: clamp(28px, 4vw, 56px);
+  border-radius: 28px;
+}
+
+.tile-sm {
+  padding: 32px;
+  border-radius: 28px;
+}
+
+/* Motion rules from Section 4 */
+.tile-link {
+  transition: transform 350ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.tile-link:hover,
+.tile-link:focus-visible {
+  transform: translateY(-6px);
+}
+
+.interactive-color {
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+/* Accessible focus rings — strictly using approved tokens */
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+.bg-green :focus-visible,
+.bg-ink :focus-visible {
+  outline: 2px solid var(--tile);
+  outline-offset: 3px;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background-color: var(--ink);
+  color: var(--tile);
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+  transform: translateY(-140%);
+  transition: transform 200ms ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Endless CSS marquee strips (Section 4) */
+@keyframes marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.marquee-viewport {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  overflow: hidden;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.marquee-left {
+  animation: marquee-left 70s linear infinite;
+}
+
+.marquee-right {
+  animation: marquee-right 80s linear infinite;
+}
+
+.marquee-group {
+  display: flex;
+  gap: 20px;
+  padding-right: 20px;
+  flex-shrink: 0;
+}
+
+.marquee-viewport:hover .marquee-track,
+.marquee-viewport:focus-within .marquee-track,
+[data-motion-paused="true"] .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile-link,
+  .tile-link:hover,
+  .tile-link:focus-visible {
+    transform: none;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  .marquee-viewport {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .marquee-track {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto;
+  }
+
+  .marquee-clone {
+    display: none !important;
+  }
+}
