@@ -1,10 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { homeContent } from "@/content/home";
 import type { Project } from "@/lib/content";
 import { MotionToggleButton } from "@/components/sections/HomeMotionContext";
-import { ProjectLink } from "@/components/ui/ProjectLink";
+import { ProjectCover } from "@/components/ui/ProjectCover";
 
 interface HomeWorkStripProps {
   projects: Project[];
@@ -19,38 +18,11 @@ function ProjectCardContent({
 }) {
   return (
     <>
-      <div
-        className="relative w-full aspect-[16/10] rounded-[20px] overflow-hidden bg-mint"
-        style={
-          enableTransition
-            ? { viewTransitionName: `project-cover-${project.slug}` }
-            : undefined
-        }
-      >
-        {project.media.cover ? (
-          <Image
-            src={project.media.cover}
-            alt={`${project.title} — ${project.type}`}
-            fill
-            sizes="(max-width: 640px) 84vw, 440px"
-            className="object-cover object-top"
-          />
-        ) : (
-          <div className="w-full h-full p-7 flex flex-col justify-between">
-            <div className="flex items-center justify-between gap-3">
-              <span className="text-[15px] font-medium text-green">
-                {project.platform.join(" · ")}
-              </span>
-              {project.year && (
-                <span className="text-[15px] text-muted">{project.year}</span>
-              )}
-            </div>
-            <p className="text-[28px] font-semibold leading-[1.1] tracking-[-0.03em] text-ink max-w-[260px]">
-              {project.title}
-            </p>
-          </div>
-        )}
-      </div>
+      <ProjectCover
+        project={project}
+        sizes="(max-width: 640px) 320px, 400px"
+        transition={enableTransition}
+      />
 
       <div className="flex items-start justify-between gap-4 pt-5">
         <div className="space-y-1 min-w-0">
@@ -95,13 +67,13 @@ export function HomeWorkStrip({ projects }: HomeWorkStripProps) {
           {/* Primary interactive group */}
           <div className="marquee-group">
             {projects.map((project) => (
-              <ProjectLink
+              <Link
                 key={project.slug}
                 href={`/portfolio/${project.slug}`}
                 className="w-[320px] sm:w-[440px] shrink-0 bg-tile rounded-[28px] p-5 tile-link block"
               >
                 <ProjectCardContent project={project} enableTransition />
-              </ProjectLink>
+              </Link>
             ))}
           </div>
 

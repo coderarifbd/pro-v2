@@ -4,15 +4,13 @@ import { profile, reviews } from "@/lib/content";
 import { pagesContent } from "@/content/pages";
 import { Button } from "@/components/ui/Button";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { absoluteUrl, buildBreadcrumbJsonLd } from "@/lib/seo";
+import { buildBreadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Reviews",
-  description: pagesContent.reviews.intro,
-  alternates: {
-    canonical: absoluteUrl("/reviews"),
-  },
-};
+export const metadata: Metadata = pageMetadata(
+  "Reviews",
+  pagesContent.reviews.intro,
+  "/reviews"
+);
 
 export default function ReviewsPage() {
   const fiveStarPercent = Math.round(
@@ -96,6 +94,7 @@ export default function ReviewsPage() {
               >
                 <div
                   className="flex items-center gap-1"
+                  role="img"
                   aria-label={`${review.rating} out of 5 stars`}
                 >
                   {Array.from({ length: review.rating }).map((_, idx) => (

@@ -6,15 +6,15 @@ import { contactPageContent } from "@/content/contact";
 import { formatPostDate } from "@/lib/blog-utils";
 import { Button } from "@/components/ui/Button";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { absoluteUrl, buildBreadcrumbJsonLd } from "@/lib/seo";
+import { buildBreadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Blog",
-  description: contactPageContent.blogIntro,
-  alternates: {
-    canonical: absoluteUrl("/blog"),
-  },
-};
+export function generateMetadata(): Metadata {
+  return {
+    ...pageMetadata("Blog", contactPageContent.blogIntro, "/blog"),
+    // Keep the page out of search results while it has no posts.
+    ...(getPosts().length === 0 && { robots: { index: false, follow: true } }),
+  };
+}
 
 const POSTS_PER_PAGE = 10;
 

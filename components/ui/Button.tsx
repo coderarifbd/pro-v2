@@ -47,7 +47,7 @@ export function Button(props: ButtonProps) {
   } = props;
 
   const classes = [
-    "inline-flex items-center justify-center gap-2 leading-none whitespace-nowrap interactive-color cursor-pointer",
+    "inline-flex items-center justify-center gap-2 leading-[1.1] text-center interactive-color cursor-pointer",
     variantClasses[variant],
     sizeClasses[size],
     className,

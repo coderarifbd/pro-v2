@@ -8,6 +8,11 @@ import { profile } from "@/content/profile";
 export interface ContactActionState {
   status: "idle" | "success" | "error";
   message?: string;
+  /** What the visitor typed, so an error never clears the form. */
+  values?: Record<
+    "name" | "email" | "website" | "service" | "message",
+    string
+  >;
   fieldErrors?: {
     name?: string[];
     email?: string[];
@@ -49,6 +54,14 @@ export async function submitContactForm(
     company: String(formData.get("company") ?? ""),
   };
 
+  const values = {
+    name: raw.name,
+    email: raw.email,
+    website: raw.website,
+    service: raw.service,
+    message: raw.message,
+  };
+
   // Honeypot field: silently pretend success so bots don't retry
   if (raw.company.trim().length > 0) {
     return { status: "success" };
@@ -59,7 +72,8 @@ export async function submitContactForm(
     const flattened = parsed.error.flatten().fieldErrors;
     return {
       status: "error",
-      message: "Please fix the highlighted fields below.",
+      values,
+      message: "Please check the fields marked below.",
       fieldErrors: {
         name: flattened.name,
         email: flattened.email,
@@ -80,6 +94,7 @@ export async function submitContactForm(
   if (isRateLimited(ip)) {
     return {
       status: "error",
+      values,
       message: `Too many messages sent from this connection. Please wait a few minutes or email ${profile.links.email} directly.`,
     };
   }
@@ -88,7 +103,8 @@ export async function submitContactForm(
   if (!apiKey) {
     return {
       status: "error",
-      message: `Email sending is not configured yet. Please email ${profile.links.email} directly.`,
+      values,
+      message: `The form is not working right now. Please email ${profile.links.email} directly.`,
     };
   }
 
@@ -104,7 +120,7 @@ export async function submitContactForm(
       from: fromEmail,
       to: [toEmail],
       replyTo: email,
-      subject: `New project inquiry from ${name} (${service})`,
+      subject: `New project message from ${name} (${service})`,
       text: [
         `Name: ${name}`,
         `Email: ${email}`,
@@ -119,6 +135,7 @@ export async function submitContactForm(
     if (error) {
       return {
         status: "error",
+      values,
         message: `Could not send your message right now. Please try again or email ${profile.links.email}.`,
       };
     }
@@ -127,6 +144,7 @@ export async function submitContactForm(
   } catch {
     return {
       status: "error",
+      values,
       message: `Could not send your message right now. Please try again or email ${profile.links.email}.`,
     };
   }

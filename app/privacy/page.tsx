@@ -1,16 +1,13 @@
 import type { Metadata } from "next";
 import { profile } from "@/content/profile";
-import { absoluteUrl, buildBreadcrumbJsonLd } from "@/lib/seo";
+import { buildBreadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/ui/JsonLd";
 
-export const metadata: Metadata = {
-  title: "Privacy",
-  description:
-    "What information the contact form on coderarif.com collects and how it is used.",
-  alternates: {
-    canonical: absoluteUrl("/privacy"),
-  },
-};
+export const metadata: Metadata = pageMetadata(
+  "Privacy",
+  "What information the contact form on coderarif.com collects and how it is used.",
+  "/privacy"
+);
 
 export default function PrivacyPage() {
   const breadcrumb = buildBreadcrumbJsonLd([
@@ -26,7 +23,7 @@ export default function PrivacyPage() {
           <h1 className="text-h1 text-ink">Privacy</h1>
           <p className="text-intro text-muted">
             This site keeps things simple. Here is what the contact form
-            collects and how I handle it.
+            collects and what I do with it.
           </p>
         </header>
 
@@ -38,7 +35,9 @@ export default function PrivacyPage() {
             <p className="text-muted">
               When you send a message through the contact form, you provide your
               name, email address, an optional website link, the type of service
-              you need, and your message.
+              you need, and your message. The site also checks your IP address
+              for a few minutes to block spam. It is not saved with your
+              message.
             </p>
           </section>
 
@@ -46,7 +45,7 @@ export default function PrivacyPage() {
             <h2 className="text-tile-title text-ink">How it is used</h2>
             <p className="text-muted">
               Your message is sent directly to my inbox ({profile.links.email})
-              through Resend so I can reply to your inquiry. I do not sell your
+              through Resend, an email delivery service, so I can reply. I do not sell your
               details, share them with third parties for marketing, or add you
               to a mailing list without asking.
             </p>
@@ -55,7 +54,7 @@ export default function PrivacyPage() {
           <section className="space-y-2">
             <h2 className="text-tile-title text-ink">Deleting your message</h2>
             <p className="text-muted">
-              If you would like me to delete an earlier email or inquiry, write
+              If you would like me to delete a message you sent, write
               to{" "}
               <a
                 href={`mailto:${profile.links.email}`}

@@ -8,6 +8,8 @@ const spanClasses = [
   "lg:col-span-5",
   "lg:col-span-5",
   "lg:col-span-7",
+  "lg:col-span-7",
+  "lg:col-span-5",
 ];
 
 export function HomeServices() {
@@ -34,7 +36,9 @@ export function HomeServices() {
             href={service.href}
             className={`${
               spanClasses[index] ?? "lg:col-span-6"
-            } bg-tile tile-lg tile-link flex flex-col justify-between gap-8 min-h-[230px]`}
+            } ${
+              index === homeServices.length - 1 ? "bg-mint" : "bg-tile"
+            } tile-lg tile-link flex flex-col justify-between gap-8 min-h-[230px]`}
           >
             <div className="flex items-start justify-between gap-4">
               <h3 className="text-tile-title text-ink max-w-[360px]">

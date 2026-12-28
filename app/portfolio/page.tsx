@@ -1,20 +1,18 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { getProjects } from "@/lib/content";
 import { pagesContent } from "@/content/pages";
-import { absoluteUrl, buildBreadcrumbJsonLd } from "@/lib/seo";
+import { buildBreadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { ProjectLink } from "@/components/ui/ProjectLink";
+import { WorkFilm } from "@/components/sections/WorkFilm";
+import { ProjectCover } from "@/components/ui/ProjectCover";
 
-export const metadata: Metadata = {
-  title: "Work",
-  description: pagesContent.portfolio.intro,
-  alternates: {
-    canonical: absoluteUrl("/portfolio"),
-  },
-};
+export const metadata: Metadata = pageMetadata(
+  "Work",
+  pagesContent.portfolio.intro,
+  "/portfolio"
+);
 
 const ALL_CATEGORIES = ["WordPress", "Shopify", "Landing page"] as const;
 
@@ -51,7 +49,8 @@ export default async function PortfolioPage({
       <JsonLd data={breadcrumb} />
       <div className="space-y-[40px]">
       {/* Hero tile with heading and URL-backed filters */}
-      <section className="bg-tile tile-lg space-y-8">
+      <section className="bg-tile tile-lg overflow-hidden grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_330px] gap-10">
+        <div className="space-y-8 self-center">
         <div className="space-y-4 max-w-[760px]">
           <h1 className="text-h1 text-ink">{pagesContent.portfolio.heading}</h1>
           <p className="text-intro text-muted">
@@ -99,63 +98,41 @@ export default async function PortfolioPage({
             })}
           </nav>
         )}
+        </div>
+        <WorkFilm />
       </section>
 
       {/* Two-column project grid with the first project full width */}
       <section aria-label="Projects">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-[20px]">
           {filteredProjects.map((project, index) => {
-            const isFirst = index === 0;
+            const isLast = index === filteredProjects.length - 1;
+            // First project is full width. So is the last one when it would
+            // otherwise sit alone in a two-column row.
+            const isWide = index === 0 || (isLast && index % 2 === 1);
 
             return (
-              <ProjectLink
+              <Link
                 key={project.slug}
                 href={`/portfolio/${project.slug}`}
                 className={`${
-                  isFirst ? "md:col-span-2" : ""
+                  isWide ? "md:col-span-2" : ""
                 } bg-tile rounded-[28px] p-5 sm:p-6 tile-link flex flex-col gap-5`}
               >
-                <div
-                  className={`relative w-full ${
-                    isFirst ? "aspect-[16/9]" : "aspect-[16/10]"
-                  } rounded-[20px] overflow-hidden bg-mint`}
-                  style={{ viewTransitionName: `project-cover-${project.slug}` }}
-                >
-                  {project.media.cover ? (
-                    <Image
-                      src={project.media.cover}
-                      alt={`${project.title} — ${project.type}`}
-                      fill
-                      priority={isFirst}
-                      sizes={
-                        isFirst
-                          ? "(max-width: 1440px) 100vw, 1350px"
-                          : "(max-width: 768px) 100vw, 660px"
-                      }
-                      className="object-cover object-top"
-                    />
-                  ) : (
-                    <div className="w-full h-full p-7 sm:p-10 flex flex-col justify-between">
-                      <div className="flex flex-wrap items-center justify-between gap-3">
-                        <span className="text-[16px] font-medium text-green">
-                          {project.platform.join(" · ")}
-                        </span>
-                        {project.year && (
-                          <span className="text-[16px] text-muted">
-                            {project.year}
-                          </span>
-                        )}
-                      </div>
-                      <p
-                        className={`${
-                          isFirst ? "text-h2" : "text-[28px] font-semibold leading-[1.1] tracking-[-0.03em]"
-                        } text-ink max-w-[540px]`}
-                      >
-                        {project.title}
-                      </p>
-                    </div>
-                  )}
-                </div>
+                <ProjectCover
+                  project={project}
+                  large={isWide}
+                  priority={index === 0}
+                  imageAspect={isWide ? "aspect-[16/9]" : "aspect-[16/10]"}
+                  textAspect={
+                    isWide ? "min-h-[240px] md:min-h-[360px]" : "aspect-[16/10]"
+                  }
+                  sizes={
+                    isWide
+                      ? "(max-width: 1440px) 100vw, 1350px"
+                      : "(max-width: 768px) 100vw, 660px"
+                  }
+                />
 
                 <div className="flex items-start justify-between gap-4 px-1">
                   <div className="space-y-1">
@@ -171,7 +148,7 @@ export default async function PortfolioPage({
                     <ArrowUpRight className="w-5 h-5" />
                   </span>
                 </div>
-              </ProjectLink>
+              </Link>
             );
           })}
         </div>

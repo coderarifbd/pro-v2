@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { profile } from "@/content/profile";
 import type { Post } from "@/lib/content";
 import type { Service } from "@/lib/validation";
@@ -10,6 +11,40 @@ export function absoluteUrl(pathname: string): string {
   return normalized === "/" ? SITE_URL : `${SITE_URL}${normalized}`;
 }
 
+/** Title, description, canonical URL and matching share cards for one page. */
+export function pageMetadata(
+  title: string,
+  description: string,
+  path: string
+): Metadata {
+  const url = absoluteUrl(path);
+  const images = [
+    { url: absoluteUrl("/opengraph-image"), width: 1200, height: 630 },
+  ];
+  const shareTitle = `${title} | ${profile.name}`;
+
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "website",
+      locale: "en_US",
+      siteName: profile.name,
+      url,
+      title: shareTitle,
+      description,
+      images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: shareTitle,
+      description,
+      images,
+    },
+  };
+}
+
 export function buildPersonJsonLd() {
   return {
     "@context": "https://schema.org",
@@ -18,7 +53,7 @@ export function buildPersonJsonLd() {
     alternateName: profile.handle,
     url: SITE_URL,
     image: absoluteUrl(profile.photo),
-    jobTitle: "WordPress Developer and Elementor Expert",
+    jobTitle: profile.jobTitle,
     sameAs: [
       profile.links.fiverr,
       profile.links.linkedin,

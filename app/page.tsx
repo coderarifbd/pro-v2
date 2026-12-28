@@ -3,6 +3,9 @@ import { HomeHero } from "@/components/sections/HomeHero";
 import { HomeMotionProvider } from "@/components/sections/HomeMotionContext";
 import { HomeWorkStrip } from "@/components/sections/HomeWorkStrip";
 import { HomeServices } from "@/components/sections/HomeServices";
+import { HomeProcess } from "@/components/sections/HomeProcess";
+import { HomeSpotlight } from "@/components/sections/HomeSpotlight";
+import { HomeFaq } from "@/components/sections/HomeFaq";
 import { HomeReviewStrip } from "@/components/sections/HomeReviewStrip";
 import { HomeLatestPosts } from "@/components/sections/HomeLatestPosts";
 import { JsonLd } from "@/components/ui/JsonLd";
@@ -33,7 +36,10 @@ export default function HomePage() {
         <HomeHero />
         <HomeWorkStrip projects={projects} />
         <HomeServices />
+        <HomeSpotlight projects={projects} />
+        <HomeProcess />
         <HomeReviewStrip reviews={reviews} />
+        <HomeFaq />
         <HomeLatestPosts posts={posts} />
       </HomeMotionProvider>
     </>

@@ -33,7 +33,7 @@ export function GET() {
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
     "  <channel>",
-    `    <title>${escapeXml(profile.name)} — Blog</title>`,
+    `    <title>${escapeXml(profile.name)}: Blog</title>`,
     `    <link>${escapeXml(SITE_URL)}</link>`,
     `    <description>${escapeXml(profile.copy.siteDescription)}</description>`,
     "    <language>en</language>",

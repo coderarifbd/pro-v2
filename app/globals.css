@@ -1,9 +1,5 @@
 @import "tailwindcss";
 
-@view-transition {
-  navigation: auto;
-}
-
 @theme inline {
   /* Color tokens — strictly the 6 approved colors */
   --color-page: #edf0ee;
@@ -61,6 +57,7 @@ body {
   font-weight: 600;
   line-height: 1.03;
   letter-spacing: -0.04em;
+  text-wrap: balance;
 }
 
 .text-h2 {
@@ -68,6 +65,7 @@ body {
   font-weight: 600;
   line-height: 1.08;
   letter-spacing: -0.035em;
+  text-wrap: balance;
 }
 
 .text-tile-title {
@@ -137,6 +135,11 @@ body {
   outline-offset: 3px;
 }
 
+/* White form inside a dark tile: a white ring would not show there */
+.bg-ink .bg-tile :focus-visible {
+  outline-color: var(--green);
+}
+
 /* Skip link */
 .skip-link {
   position: fixed;
@@ -158,6 +161,20 @@ body {
   transform: translateY(0);
 }
 
+/* A project cover grows into the case study header (Section 4) */
+::view-transition-group(.project-cover) {
+  animation-duration: 350ms;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
 /* Endless CSS marquee strips (Section 4) */
 @keyframes marquee-left {
   from {
@@ -174,6 +191,27 @@ body {
   }
   to {
     transform: translateX(0);
+  }
+}
+
+/* Screenshots on /services: move down without stopping */
+@keyframes film-down {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.film-track {
+  animation: film-down 35s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film-track {
+    animation: none;
   }
 }
 
@@ -204,6 +242,9 @@ body {
   gap: 20px;
   padding-right: 20px;
   flex-shrink: 0;
+  /* Fill wide screens so the loop never shows an empty gap */
+  min-width: 100vw;
+  justify-content: space-between;
 }
 
 .marquee-viewport:hover .marquee-track,

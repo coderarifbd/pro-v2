@@ -1,21 +1,29 @@
 import { profileSchema, type Profile } from "@/lib/validation";
 
+// Update these numbers in one place: every page reads them from here.
+const fiverr = {
+  level: "Top Rated Seller",
+  rating: 4.9,
+  reviewCount: 518,
+  fiveStarCount: 505,
+  checkedDate: "28 December 2026",
+  url: "https://www.fiverr.com/coderarif",
+};
+
+const freelancingSince = "December 2018";
+
+const jobTitle = "Shopify & WordPress Developer for Small Brands";
+
 const rawProfile: Profile = {
   name: "Ariful Islam",
   handle: "coderarif",
+  jobTitle,
   location: "Bangladesh",
   timezone: "Asia/Dhaka",
   photo: "/images/ariful-islam.webp",
-  photoAlt: "Ariful Islam, WordPress developer and Elementor expert",
-  freelancingSince: "December 2018",
-  fiverr: {
-    level: "Top Rated Seller",
-    rating: 4.9,
-    reviewCount: 518,
-    fiveStarCount: 505,
-    checkedDate: "28 December 2026",
-    url: "https://www.fiverr.com/coderarif",
-  },
+  photoAlt: "Ariful Islam, Shopify and WordPress developer",
+  freelancingSince,
+  fiverr,
   languages: ["English", "Bengali", "Hindi", "Spanish"],
   worksWith: [
     "small businesses",
@@ -27,7 +35,7 @@ const rawProfile: Profile = {
   links: {
     website: "https://coderarif.com",
     email: "arif@coderarif.com",
-    fiverr: "https://www.fiverr.com/coderarif",
+    fiverr: fiverr.url,
     linkedin: "https://www.linkedin.com/in/coderarif",
     instagram: "https://www.instagram.com/coderarif",
     facebook: "https://www.facebook.com/coderarif",
@@ -38,35 +46,35 @@ const rawProfile: Profile = {
   replyTime: "",
   skillGroups: [
     {
-      label: "WordPress and page builders",
-      items: ["WordPress", "Elementor Pro", "Gravity Forms"],
+      label: "Stores and platforms",
+      items: ["Shopify", "WordPress", "WooCommerce", "Elementor Pro", "Webflow", "ClickFunnels"],
     },
     {
-      label: "Stores and funnels",
-      items: ["WooCommerce", "Shopify", "ClickFunnels", "Webflow"],
+      label: "AI and automation",
+      items: ["AI automation", "Vibe coding", "Mailchimp and email automation"],
     },
     {
-      label: "Marketing and automation",
-      items: ["Mailchimp and email automation"],
+      label: "Speed",
+      items: ["Core Web Vitals", "PageSpeed Insights"],
     },
     {
       label: "Code",
-      items: ["PHP", "JavaScript", "jQuery", "HTML", "CSS"],
+      items: ["Next.js", "React", "PHP", "JavaScript", "jQuery", "HTML", "CSS"],
     },
   ],
   experience: [
     {
-      role: "WordPress Developer and Elementor Expert",
+      role: "Shopify & WordPress Developer",
       company: "Fiverr",
-      period: "December 2018 to present",
+      period: `${freelancingSince} to present`,
       visible: true,
       bullets: [
-        "Designs and builds responsive WordPress sites with Elementor",
-        "Customizes themes and plugins to client requirements",
-        "Fixes bugs and compatibility issues across devices and browsers",
-        "Improves speed and Core Web Vitals",
-        "Handles migrations, backups and security",
-        "Sets up and customizes WooCommerce stores",
+        "Designs, builds and refreshes Shopify stores for small brands",
+        "Sets up AI automation for repeated tasks",
+        "Builds custom sites and tools with AI coding tools",
+        "Builds and customizes WordPress and WooCommerce sites",
+        "Moves sites and stores from one platform to another",
+        "Improves speed, PageSpeed scores and Core Web Vitals",
       ],
     },
     {
@@ -128,18 +136,18 @@ const rawProfile: Profile = {
     { label: "Privacy", href: "/privacy" },
   ],
   copy: {
-    siteTitle: "Ariful Islam — WordPress & Elementor Developer",
+    siteTitle: `Ariful Islam | ${jobTitle}`,
     siteDescription:
-      "Websites for small businesses, coaches, authors, speakers and online stores. Top Rated on Fiverr with 4.9 from 518 reviews.",
+      `Shopify stores, AI automation, custom sites, WordPress, migrations and speed optimization for small brands. Rated ${fiverr.rating} on Fiverr from ${fiverr.reviewCount} reviews.`,
     skipToContent: "Skip to content",
     primaryCta: "Start a project",
     secondaryCta: "See my Fiverr reviews",
     menuOpenLabel: "Open menu",
     menuCloseLabel: "Close menu",
-    trustLine: "Top Rated on Fiverr. 4.9 from 518 reviews.",
+    trustLine: `Top Rated on Fiverr. ${fiverr.rating} from ${fiverr.reviewCount} reviews.`,
     footerHeading: "Tell me about your website.",
     footerBody:
-      "Send a short note about what you need. Whether it is a new site, a store refresh, a move to WordPress or a stubborn bug, I will reply directly.",
+      "A dated store, a slow site, a move to a new platform or a task you are tired of doing by hand: send me a short note about it. It comes straight to me.",
   },
 };
 

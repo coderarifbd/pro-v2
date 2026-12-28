@@ -5,181 +5,214 @@ import {
   type HomeServiceTile,
 } from "@/lib/validation";
 
+// TODO: Add delivery time, revision policy and payment terms per service when ready.
 const rawServices: Service[] = [
   {
-    slug: "landing-pages",
-    title: "Landing pages",
+    slug: "shopify",
+    title: "Shopify stores",
+    inSentence: "Shopify stores",
     shortDescription:
-      "WordPress and Elementor pages designed to get leads and sales.",
+      "A new look for a dated Shopify store, built around your products and your story.",
     whoItIsFor:
-      "Small businesses, coaches, authors, speakers and SaaS teams launching an offer or running ads.",
+      "Small brands with good products and a store that still looks like the basic theme.",
     problem:
-      "A cluttered or slow page loses visitors before they understand what you offer or why they should trust you.",
+      "Shoppers decide quickly. When a store looks dated or the product page leaves questions open, they close the tab, however good the product is.",
     deliverables: [
-      "Custom responsive landing page built in WordPress and Elementor Pro",
-      "Clear page structure focused on your main call to action",
-      "Lead capture forms with Gravity Forms or Mailchimp integration",
-      "Cross-browser and mobile checks so every section holds up on phones",
+      "A home page designed around what makes your brand different",
+      "Product, collection and story pages in the same style",
+      "Sections you can edit yourself in the Shopify theme editor",
+      "Your products, prices and orders stay where they are",
+      "Tested on phones, tablets and desktop",
     ],
-    platforms: ["WordPress", "Elementor Pro", "Gravity Forms", "Mailchimp"],
-    relatedProjectSlugs: ["metaverse-transit-token"],
-    featuredReviewClient: "Roman Dann",
-    // TODO: Add service-specific delivery time, revision policy, and payment terms when ready
+    platforms: ["Shopify", "HTML", "CSS", "JavaScript"],
+    relatedProjectSlugs: ["castaway-sauce"],
     faqs: [
       {
-        question: "Which tools do you use for landing pages?",
+        question: "Will my store stay open while you work?",
         answer:
-          "I build landing pages in WordPress with Elementor Pro, and connect forms to Gravity Forms or Mailchimp and email automation.",
+          "Yes. I build the new design in a separate copy of your theme. Customers keep seeing the current store until you approve the new one.",
       },
       {
-        question: "Will the page work properly on phones and tablets?",
+        question: "Can I still change products and discounts myself?",
         answer:
-          "Yes. Every page is built to be responsive and checked across devices and browsers before handover.",
+          "Yes. Products, prices, discounts, text and photos all stay editable in your Shopify admin.",
       },
     ],
   },
   {
-    slug: "wordpress-websites",
-    title: "WordPress websites",
+    slug: "ai-automation",
+    title: "AI automation",
+    inSentence: "AI automation",
     shortDescription:
-      "Custom, responsive business sites, Figma or PSD to WordPress.",
+      "The repetitive work around your website, handled automatically, with you in control.",
     whoItIsFor:
-      "Small businesses, coaches, authors, speakers and real estate agents who need a clean site they can easily update.",
+      "Small teams who lose hours every week to copying data, sorting enquiries and writing the same replies.",
     problem:
-      "Outdated templates and hard-to-edit layouts make your business look smaller than it is and slow down simple updates.",
+      "Small jobs add up: a lead copied into a sheet, a product description written from scratch, the same question answered again. They take time away from customers.",
     deliverables: [
-      "Custom, responsive WordPress website built with Elementor Pro",
-      "Figma or PSD designs turned into clean, editable WordPress pages",
-      "Theme and plugin customization matched to your requirements",
-      "Speed and Core Web Vitals optimization",
+      "A short list of the tasks worth automating first",
+      "New enquiries sorted and sent to the right place",
+      "First drafts of replies, product text or posts for you to approve",
+      "Your forms, store and email list connected to each other",
+      "A plain-language guide to how it works and how to switch it off",
     ],
-    platforms: ["WordPress", "Elementor Pro", "PHP", "HTML", "CSS", "JavaScript"],
-    relatedProjectSlugs: ["dr-todd-talks", "rg-capital-partners"],
+    // TODO: Add the automation and AI tools you use (for example the workflow tool and AI model).
+    platforms: ["Shopify", "WordPress", "Mailchimp", "Email"],
+    relatedProjectSlugs: [],
+    faqs: [
+      {
+        question: "Will AI send messages to my customers without me?",
+        answer:
+          "Only if you want it to. I suggest starting with drafts that you approve, then automating more once you trust the results.",
+      },
+      {
+        question: "What should I automate first?",
+        answer:
+          "Something you do often, that follows the same steps each time, and where a mistake is easy to fix. Tell me what fills your week and we can pick one together.",
+      },
+    ],
+  },
+  {
+    slug: "vibe-coding",
+    title: "Vibe coding",
+    inSentence: "vibe coding",
+    shortDescription:
+      "You describe the idea in plain words. I build it with AI coding tools and check the result by hand.",
+    whoItIsFor:
+      "Founders and small brands who need a custom site, landing page or small tool that a ready-made theme or plugin cannot give them.",
+    problem:
+      "AI tools can produce a first version fast. Getting it to work on every phone, load quickly and go live safely is where most people get stuck.",
+    deliverables: [
+      "A custom website, landing page or small web tool",
+      "Working versions to click through while I build",
+      "Projects you started with an AI tool, finished and fixed",
+      "Checks on phones, tablets and the major browsers",
+      "The full code, handed over to you",
+    ],
+    platforms: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    relatedProjectSlugs: [],
+    faqs: [
+      {
+        question: "What is vibe coding?",
+        answer:
+          "Building software by describing what you want to an AI coding tool, then testing and correcting what it makes. The AI writes much of the code. I decide what gets built and check that it works.",
+      },
+      {
+        question: "Can I see something you built this way?",
+        answer:
+          "You are looking at it. This website is custom code, built with AI coding tools, without WordPress or a page builder.",
+      },
+      {
+        question: "Can you finish an app I started with an AI tool?",
+        answer:
+          "Yes. Send me the link or the code and tell me where it stopped working. I will look at it and tell you what it needs.",
+      },
+    ],
+  },
+  {
+    slug: "wordpress",
+    title: "WordPress websites",
+    inSentence: "WordPress websites",
+    shortDescription:
+      "Business sites and landing pages you can edit yourself, plus fixes for the site you already have.",
+    whoItIsFor:
+      "Small businesses, coaches, authors and speakers who want a site they own and can update without a developer.",
+    problem:
+      "An outdated site makes your business look smaller than it is, and a site that is hard to edit turns every small change into a chore.",
+    deliverables: [
+      "A responsive website or landing page built with Elementor Pro",
+      "Figma or PSD designs turned into editable pages",
+      "WooCommerce stores set up and customized",
+      "PHP, CSS, plugin and layout bugs fixed",
+      "Malware removed, security tightened and backups set up",
+    ],
+    platforms: ["WordPress", "Elementor Pro", "WooCommerce", "PHP", "CSS"],
+    relatedProjectSlugs: [
+      "dr-todd-talks",
+      "rg-capital-partners",
+      "metaverse-transit-token",
+      "kredit-report",
+    ],
     featuredReviewClient: "jmalikjr1",
     faqs: [
       {
-        question: "Can you build my site from a Figma or PSD design?",
-        answer:
-          "Yes. I convert Figma and PSD designs into responsive WordPress and Elementor websites.",
-      },
-      {
         question: "Can I edit text and pages myself after launch?",
         answer:
-          "Yes. I build sites in WordPress with Elementor so you can update text, images and pages without touching code.",
+          "Yes. I build with Elementor, so you can update text, images and pages without touching code.",
       },
-    ],
-  },
-  {
-    slug: "sales-funnels",
-    title: "Sales funnels",
-    shortDescription:
-      "ClickFunnels builds, and rebuilding an existing funnel in WordPress.",
-    whoItIsFor:
-      "Coaches, authors, speakers and online businesses selling programs, books, workshops or services.",
-    problem:
-      "Broken steps, mismatched pages or high monthly funnel fees get in the way of turning visitors into leads and buyers.",
-    deliverables: [
-      "New funnel pages built in ClickFunnels",
-      "Rebuilding an existing ClickFunnels funnel inside WordPress and Elementor",
-      "Email list and automation connections with Mailchimp",
-      "Responsive layouts tested across desktop and mobile",
-    ],
-    platforms: ["ClickFunnels", "WordPress", "Elementor Pro", "Mailchimp"],
-    relatedProjectSlugs: ["dr-todd-talks"],
-    featuredReviewClient: "Roman Dann",
-    faqs: [
       {
-        question: "Can you move my existing ClickFunnels funnel to WordPress?",
+        question: "Do you take on small fixes?",
         answer:
-          "Yes. I rebuild existing ClickFunnels funnels in WordPress with Elementor while keeping your pages responsive and easy to edit.",
-      },
-    ],
-  },
-  {
-    slug: "ecommerce",
-    title: "Online stores",
-    shortDescription:
-      "Shopify store refreshes, WooCommerce setup and customization.",
-    whoItIsFor:
-      "eCommerce brands and small businesses selling physical or digital products online.",
-    problem:
-      "A dated storefront or clunky product pages make shoppers hesitate right before they buy.",
-    deliverables: [
-      "Shopify store refreshes to give your storefront a cleaner, modern look",
-      "WooCommerce setup and customization on WordPress",
-      "Fixes for WooCommerce layout, PHP and CSS issues",
-      "Responsive product and checkout checks across devices",
-    ],
-    platforms: ["Shopify", "WooCommerce", "WordPress", "PHP", "CSS"],
-    relatedProjectSlugs: ["castaway-sauce"],
-    featuredReviewClient: "HSEnergy",
-    faqs: [
-      {
-        question: "Do you work with both Shopify and WooCommerce?",
-        answer:
-          "Yes. I handle Shopify store refreshes as well as full WooCommerce setup and customization on WordPress.",
+          "Yes. A single CSS or plugin problem is fine. Send me a link and a screenshot of what looks wrong.",
       },
     ],
   },
   {
     slug: "migration",
-    title: "Move to WordPress",
+    title: "Platform migration",
+    inSentence: "platform migration",
     shortDescription:
-      "From Webflow, Wix, ClickFunnels or an AI-built site to WordPress.",
+      "Move your site or store from one platform to another, with your content and links looked after.",
     whoItIsFor:
-      "Business owners ready to leave closed platforms or AI-generated sites behind and own their website on WordPress.",
+      "Businesses that have outgrown Wix, Webflow, ClickFunnels or WooCommerce, or are paying for a platform they no longer need.",
     problem:
-      "Platform lock-in, rising monthly bills or rigid AI-built layouts make it hard to grow and customize your website.",
+      "Moving feels risky. Pages can go missing, old links can break, and nobody wants to find that out from a customer.",
     deliverables: [
-      "Rebuild your Webflow, Wix, ClickFunnels or AI-built site in WordPress",
-      "Host-to-host WordPress migrations with full backups",
-      "Clean, responsive Elementor layouts you can manage yourself",
-      "Post-migration checks across devices and browsers",
+      "Your pages, posts, products and images moved across",
+      "Wix, Webflow and ClickFunnels sites rebuilt in WordPress or Shopify",
+      "WooCommerce stores moved to Shopify",
+      "WordPress sites moved to a new host, with a backup first",
+      "Old addresses redirected to the new pages",
     ],
-    platforms: ["WordPress", "Elementor Pro", "Webflow", "ClickFunnels"],
-    relatedProjectSlugs: ["dr-todd-talks", "rg-capital-partners"],
+    platforms: ["Shopify", "WordPress", "WooCommerce", "Webflow", "ClickFunnels"],
+    relatedProjectSlugs: [],
     featuredReviewClient: "melodiva100",
     faqs: [
       {
-        question: "Do you build websites on Wix?",
+        question: "Which platform should I move to?",
         answer:
-          "No. I move sites away from Wix and rebuild them in WordPress so you have full control.",
+          "If you mainly sell products, Shopify is usually simpler to run. If you mainly publish pages and articles, WordPress gives you more freedom. Tell me what you do and I will say which one I would pick.",
       },
       {
-        question: "Can you also move an existing WordPress site to a new host?",
+        question: "Will I lose my Google rankings?",
         answer:
-          "Yes. I handle WordPress migrations, backups and host transfers cleanly.",
+          "Rankings can move for a while after any migration. Keeping your content and redirecting every old address to its new page lowers that risk, so I do both.",
+      },
+      {
+        question: "Can you move my site to Wix?",
+        answer: "No. I move sites away from Wix, but I do not build on it.",
       },
     ],
   },
   {
-    slug: "fixes-and-security",
-    title: "Fixes, speed and security",
+    slug: "speed-optimization",
+    title: "WordPress speed optimization",
+    inSentence: "WordPress speed",
     shortDescription:
-      "WordPress, PHP, CSS and WooCommerce bugs, malware removal, speed optimization.",
+      "I find what slows your WordPress site down, fix it, and show you the before and after.",
     whoItIsFor:
-      "Site owners dealing with broken layouts, slow load times, plugin conflicts or a hacked WordPress site.",
+      "Site owners with a slow WordPress or WooCommerce site, or a poor score in PageSpeed Insights.",
     problem:
-      "Small bugs, slow pages or security issues quietly cost you customers and search rankings every day.",
+      "People leave slow pages, and Google measures loading speed on real visits. The cause is usually a mix of heavy images, too many plugins and slow hosting.",
     deliverables: [
-      "Fixing WordPress, PHP, CSS, jQuery and WooCommerce bugs",
-      "Cross-device and cross-browser compatibility fixes",
-      "Speed optimization and Core Web Vitals improvements",
-      "Malware removal, security hardening and clean backups",
+      "A PageSpeed Insights report before I start and after I finish",
+      "Work on all three Core Web Vitals: LCP, INP and CLS",
+      "Images, fonts, CSS and JavaScript made lighter",
+      "Caching set up, and heavy plugins replaced or removed",
+      "A backup before any change",
     ],
-    platforms: ["WordPress", "WooCommerce", "PHP", "CSS", "JavaScript", "jQuery"],
-    relatedProjectSlugs: ["dr-todd-talks", "castaway-sauce"],
-    featuredReviewClient: "Haval",
+    platforms: ["WordPress", "WooCommerce", "PageSpeed Insights", "Core Web Vitals"],
+    relatedProjectSlugs: [],
     faqs: [
       {
-        question: "Can you help with a small CSS or layout bug?",
+        question: "What are Core Web Vitals?",
         answer:
-          "Yes. I handle both small targeted CSS or PHP fixes and larger speed, security or WooCommerce issues.",
+          "Three things Google measures on real visits: how fast the main content appears (LCP), how quickly the page reacts to a tap or click (INP), and how much the layout jumps around while loading (CLS).",
       },
       {
-        question: "Do you remove malware from hacked WordPress sites?",
+        question: "Can you promise a score of 100?",
         answer:
-          "Yes. Malware removal, backups and WordPress security hardening are part of this service.",
+          "No, and be careful with anyone who does. The result depends on your theme, plugins and hosting. I test first, then tell you what is realistic for your site.",
       },
     ],
   },
@@ -187,28 +220,40 @@ const rawServices: Service[] = [
 
 const rawHomeServices: HomeServiceTile[] = [
   {
-    title: "Landing pages and funnels",
+    title: "Shopify stores",
     description:
-      "WordPress, Elementor and ClickFunnels pages built to get leads and sales.",
-    href: "/services/landing-pages",
+      "A new look for a dated store, built around your products and your story.",
+    href: "/services/shopify",
   },
   {
-    title: "Business websites",
+    title: "AI automation",
     description:
-      "Custom, responsive WordPress sites, including Figma or PSD to WordPress.",
-    href: "/services/wordpress-websites",
+      "Enquiries sorted, replies drafted and tools connected, so you do less by hand.",
+    href: "/services/ai-automation",
   },
   {
-    title: "Online stores",
+    title: "Vibe coding",
     description:
-      "Shopify store refreshes and WooCommerce setup and customization.",
-    href: "/services/ecommerce",
+      "Custom sites and small tools, built with AI and checked by hand.",
+    href: "/services/vibe-coding",
   },
   {
-    title: "Moves, fixes and speed",
+    title: "WordPress websites",
     description:
-      "Move to WordPress from Webflow, Wix or ClickFunnels, plus bug fixes, speed and security.",
+      "Business sites and landing pages you can edit yourself, plus fixes for the site you have.",
+    href: "/services/wordpress",
+  },
+  {
+    title: "Platform migration",
+    description:
+      "Move from Wix, Webflow, ClickFunnels or WooCommerce to Shopify or WordPress.",
     href: "/services/migration",
+  },
+  {
+    title: "WordPress speed optimization",
+    description:
+      "Better Core Web Vitals, with PageSpeed Insights reports before and after.",
+    href: "/services/speed-optimization",
   },
 ];
 

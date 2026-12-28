@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { CheckCircle2, Loader2 } from "lucide-react";
+import { AlertCircle, CheckCircle2, ChevronDown, Loader2 } from "lucide-react";
 import {
   submitContactForm,
   type ContactActionState,
@@ -78,6 +78,7 @@ export function ContactForm({ serviceOptions }: ContactFormProps) {
             id="contact-name"
             name="name"
             type="text"
+            defaultValue={state.values?.name}
             required
             autoComplete="name"
             aria-invalid={Boolean(state.fieldErrors?.name)}
@@ -90,9 +91,10 @@ export function ContactForm({ serviceOptions }: ContactFormProps) {
           {state.fieldErrors?.name?.[0] && (
             <p
               id="contact-name-error"
-              className="text-[15px] font-medium text-green"
+              className="flex items-start gap-1.5 text-[15px] font-medium text-green"
             >
-              {state.fieldErrors.name[0]}
+              <AlertCircle className="w-4 h-4 mt-[3px] shrink-0" aria-hidden="true" />
+              <span>{state.fieldErrors.name[0]}</span>
             </p>
           )}
         </div>
@@ -108,6 +110,7 @@ export function ContactForm({ serviceOptions }: ContactFormProps) {
             id="contact-email"
             name="email"
             type="email"
+            defaultValue={state.values?.email}
             required
             autoComplete="email"
             aria-invalid={Boolean(state.fieldErrors?.email)}
@@ -120,9 +123,10 @@ export function ContactForm({ serviceOptions }: ContactFormProps) {
           {state.fieldErrors?.email?.[0] && (
             <p
               id="contact-email-error"
-              className="text-[15px] font-medium text-green"
+              className="flex items-start gap-1.5 text-[15px] font-medium text-green"
             >
-              {state.fieldErrors.email[0]}
+              <AlertCircle className="w-4 h-4 mt-[3px] shrink-0" aria-hidden="true" />
+              <span>{state.fieldErrors.email[0]}</span>
             </p>
           )}
         </div>
@@ -139,21 +143,24 @@ export function ContactForm({ serviceOptions }: ContactFormProps) {
           <input
             id="contact-website"
             name="website"
-            type="url"
+            type="text"
+            inputMode="url"
+            defaultValue={state.values?.website}
             autoComplete="url"
             aria-invalid={Boolean(state.fieldErrors?.website)}
             aria-describedby={
               state.fieldErrors?.website ? "contact-website-error" : undefined
             }
             className="w-full px-4 py-3.5 rounded-[14px] bg-page text-[17px] text-ink placeholder:text-muted"
-            placeholder="https://yoursite.com"
+            placeholder="yoursite.com"
           />
           {state.fieldErrors?.website?.[0] && (
             <p
               id="contact-website-error"
-              className="text-[15px] font-medium text-green"
+              className="flex items-start gap-1.5 text-[15px] font-medium text-green"
             >
-              {state.fieldErrors.website[0]}
+              <AlertCircle className="w-4 h-4 mt-[3px] shrink-0" aria-hidden="true" />
+              <span>{state.fieldErrors.website[0]}</span>
             </p>
           )}
         </div>
@@ -165,28 +172,40 @@ export function ContactForm({ serviceOptions }: ContactFormProps) {
           >
             What do you need?
           </label>
+          <div className="relative">
           <select
             id="contact-service"
             name="service"
-            defaultValue={serviceOptions[0]}
+            key={state.values?.service ?? ""}
+            required
+            defaultValue={state.values?.service ?? ""}
             aria-invalid={Boolean(state.fieldErrors?.service)}
             aria-describedby={
               state.fieldErrors?.service ? "contact-service-error" : undefined
             }
-            className="w-full px-4 py-3.5 rounded-[14px] bg-page text-[17px] text-ink"
+            className="w-full px-4 py-3.5 rounded-[14px] bg-page text-[17px] leading-[1.5] text-ink appearance-none pr-12 cursor-pointer"
           >
+            <option value="" disabled>
+              Choose one
+            </option>
             {serviceOptions.map((option) => (
               <option key={option} value={option}>
                 {option}
               </option>
             ))}
           </select>
+          <ChevronDown
+            className="w-5 h-5 text-muted absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none"
+            aria-hidden="true"
+          />
+          </div>
           {state.fieldErrors?.service?.[0] && (
             <p
               id="contact-service-error"
-              className="text-[15px] font-medium text-green"
+              className="flex items-start gap-1.5 text-[15px] font-medium text-green"
             >
-              {state.fieldErrors.service[0]}
+              <AlertCircle className="w-4 h-4 mt-[3px] shrink-0" aria-hidden="true" />
+              <span>{state.fieldErrors.service[0]}</span>
             </p>
           )}
         </div>
@@ -203,20 +222,22 @@ export function ContactForm({ serviceOptions }: ContactFormProps) {
           id="contact-message"
           name="message"
           rows={6}
+          defaultValue={state.values?.message}
           required
           aria-invalid={Boolean(state.fieldErrors?.message)}
           aria-describedby={
             state.fieldErrors?.message ? "contact-message-error" : undefined
           }
           className="w-full px-4 py-3.5 rounded-[14px] bg-page text-[17px] text-ink placeholder:text-muted resize-y"
-          placeholder="Share what you want to build, move or fix."
+          placeholder="What would you like to build, move or fix?"
         />
         {state.fieldErrors?.message?.[0] && (
           <p
             id="contact-message-error"
-            className="text-[15px] font-medium text-green"
+            className="flex items-start gap-1.5 text-[15px] font-medium text-green"
           >
-            {state.fieldErrors.message[0]}
+            <AlertCircle className="w-4 h-4 mt-[3px] shrink-0" aria-hidden="true" />
+            <span>{state.fieldErrors.message[0]}</span>
           </p>
         )}
       </div>

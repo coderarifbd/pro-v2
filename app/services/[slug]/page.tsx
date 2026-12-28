@@ -12,10 +12,8 @@ import {
 import { Button } from "@/components/ui/Button";
 import { JsonLd } from "@/components/ui/JsonLd";
 import {
-  absoluteUrl,
   buildBreadcrumbJsonLd,
-  buildServiceJsonLd,
-} from "@/lib/seo";
+  buildServiceJsonLd, pageMetadata } from "@/lib/seo";
 
 interface ServiceDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -32,13 +30,11 @@ export async function generateMetadata({
   const service = getServiceBySlug(slug);
   if (!service) return { title: "Service not found" };
 
-  return {
-    title: service.title,
-    description: service.shortDescription,
-    alternates: {
-      canonical: absoluteUrl(`/services/${service.slug}`),
-    },
-  };
+  return pageMetadata(
+    service.title,
+    service.shortDescription,
+    `/services/${service.slug}`
+  );
 }
 
 export default async function ServiceDetailPage({
@@ -150,14 +146,14 @@ export default async function ServiceDetailPage({
       {relatedProjects.length > 0 && (
         <section aria-labelledby="related-work-heading" className="space-y-[24px]">
           <h2 id="related-work-heading" className="text-h2 text-ink">
-            Related work
+            {service.relatedHeading ?? "Related work"}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-[20px]">
             {relatedProjects.map((project) => (
               <Link
                 key={project.slug}
                 href={`/portfolio/${project.slug}`}
-                className="bg-tile tile-sm tile-link flex items-start justify-between gap-4"
+                className="bg-tile tile-sm tile-link flex items-start justify-between gap-4 md:last:odd:col-span-2"
               >
                 <div className="space-y-2">
                   <h3 className="text-tile-title text-ink">{project.title}</h3>
@@ -183,6 +179,7 @@ export default async function ServiceDetailPage({
         <section className="bg-green text-tile tile-lg space-y-5">
           <div
             className="flex items-center gap-1"
+            role="img"
             aria-label={`${matchingReview.rating} out of 5 stars`}
           >
             {Array.from({ length: matchingReview.rating }).map((_, idx) => (
@@ -208,11 +205,14 @@ export default async function ServiceDetailPage({
       {service.faqs.length > 0 && (
         <section aria-labelledby="service-faq-heading" className="space-y-[24px]">
           <h2 id="service-faq-heading" className="text-h2 text-ink">
-            Questions about {service.title.toLowerCase()}
+            Questions about {service.inSentence}
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-[20px]">
             {service.faqs.map((faq) => (
-              <div key={faq.question} className="bg-tile tile-sm space-y-3">
+              <div
+                key={faq.question}
+                className="bg-tile tile-sm space-y-3 md:last:odd:col-span-2"
+              >
                 <h3 className="text-[22px] font-semibold leading-[1.25] tracking-[-0.02em] text-ink">
                   {faq.question}
                 </h3>

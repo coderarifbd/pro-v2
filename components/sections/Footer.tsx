@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { profile } from "@/content/profile";
+import { hideEmptyBlog } from "@/lib/content";
+import { ClosingTile } from "@/components/sections/ClosingTile";
+import { QuickContactForm } from "@/components/contact/QuickContactForm";
 import { Button } from "@/components/ui/Button";
 import { TrustLine } from "@/components/ui/TrustLine";
 import {
@@ -23,31 +26,30 @@ export function Footer() {
   return (
     <footer className="mt-[76px] pb-6 space-y-[20px]">
       {/* Dark closing tile */}
-      <section className="bg-ink text-tile tile-lg flex flex-col gap-8">
-        <div className="max-w-[760px] space-y-4">
-          <h2 className="text-h2 text-tile">{profile.copy.footerHeading}</h2>
-          <p className="text-intro text-mint">{profile.copy.footerBody}</p>
+      <ClosingTile>
+      <section className="bg-ink text-tile tile-lg grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14">
+        <div className="flex flex-col justify-between gap-8">
+          <div className="space-y-5 max-w-[560px]">
+            <h2 className="text-h2 text-tile">{profile.copy.footerHeading}</h2>
+            <p className="text-intro text-mint">{profile.copy.footerBody}</p>
+          </div>
+          <div className="space-y-5">
+            <Button
+              href={profile.links.fiverr}
+              external
+              variant="green"
+              size="lg"
+            >
+              <span>{profile.copy.secondaryCta}</span>
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            </Button>
+            <TrustLine tone="dark" />
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-4">
-          <Button href="/contact" variant="onDark" size="lg">
-            {profile.copy.primaryCta}
-          </Button>
-          <Button
-            href={profile.links.fiverr}
-            external
-            variant="green"
-            size="lg"
-          >
-            <span>{profile.copy.secondaryCta}</span>
-            <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-          </Button>
-        </div>
-
-        <div className="pt-2">
-          <TrustLine tone="dark" />
-        </div>
+        <QuickContactForm />
       </section>
+      </ClosingTile>
 
       {/* Simple bottom row: page links, social links, copyright */}
       <div className="px-2 py-4 flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
@@ -55,7 +57,7 @@ export function Footer() {
           aria-label="Footer navigation"
           className="flex flex-wrap items-center gap-x-6 gap-y-2"
         >
-          {profile.footerLinks.map((item) => (
+          {hideEmptyBlog(profile.footerLinks).map((item) => (
             <Link
               key={item.href}
               href={item.href}

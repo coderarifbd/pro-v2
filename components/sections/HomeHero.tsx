@@ -107,15 +107,27 @@ export function HomeHero() {
               <p className="text-[22px] font-semibold leading-[1.15] tracking-[-0.02em] text-ink">
                 {profile.name}
               </p>
-              <p className="text-[16px] font-medium text-green">
+              <p className="text-[16px] font-medium leading-[1.3] text-green">
                 {hero.photoTile.role}
               </p>
             </div>
           </div>
 
-          <p className="text-[16px] leading-[1.4] text-muted">
-            {hero.photoTile.meta}
-          </p>
+          <div className="space-y-2">
+            <p className="text-[18px] font-semibold leading-[1.35] text-ink">
+              {hero.photoTile.tagline}
+            </p>
+            <p className="flex items-center gap-2 text-[16px] font-medium text-ink">
+              <Star
+                className="w-4 h-4 fill-green text-green shrink-0"
+                aria-hidden="true"
+              />
+              <span>{hero.photoTile.badge}</span>
+            </p>
+            <p className="text-[16px] leading-[1.4] text-muted">
+              {hero.photoTile.meta}
+            </p>
+          </div>
         </div>
       </div>
     </section>

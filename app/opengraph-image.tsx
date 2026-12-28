@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { profile } from "@/content/profile";
 
-export const alt = `${profile.name} — WordPress & Elementor Developer`;
+export const alt = `${profile.name}, ${profile.jobTitle}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -61,7 +61,7 @@ export default function OpenGraphImage() {
               color: "#4B5F57",
             }}
           >
-            WordPress · Elementor Pro · Shopify · WooCommerce · ClickFunnels
+            Shopify, AI automation, vibe coding, WordPress, migration, speed
           </div>
         </div>
 

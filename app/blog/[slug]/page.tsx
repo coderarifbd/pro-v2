@@ -12,8 +12,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import {
   absoluteUrl,
   buildBlogPostingJsonLd,
-  buildBreadcrumbJsonLd,
-} from "@/lib/seo";
+  buildBreadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 interface BlogPostPageProps {
   params: Promise<{ slug: string }>;
@@ -30,13 +29,11 @@ export async function generateMetadata({
   const post = getPostBySlug(slug);
   if (!post) return { title: "Post not found" };
 
-  return {
-    title: post.title,
-    description: post.description,
-    alternates: {
-      canonical: absoluteUrl(`/blog/${post.slug}`),
-    },
-  };
+  return pageMetadata(
+    post.title,
+    post.description,
+    `/blog/${post.slug}`
+  );
 }
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
@@ -149,8 +146,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         <div className="space-y-2">
           <p className="text-tile-title text-ink">{profile.name}</p>
           <p className="text-[16px] text-muted max-w-[620px]">
-            WordPress developer and Elementor expert working with small
-            businesses, coaches, authors and online stores worldwide since{" "}
+            {profile.jobTitle}. Working with clients worldwide since{" "}
             {profile.freelancingSince}.
           </p>
           <TrustLine />

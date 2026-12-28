@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/services",
     "/reviews",
     "/about",
-    "/blog",
+    ...(getPosts().length > 0 ? ["/blog"] : []),
     "/contact",
     "/privacy",
   ].map((path) => ({

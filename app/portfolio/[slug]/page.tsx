@@ -6,8 +6,9 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { getProjectBySlug, getProjects } from "@/lib/content";
 import { parseProjectSections } from "@/lib/mdx-sections";
 import { pagesContent } from "@/content/pages";
+import { ProjectCover } from "@/components/ui/ProjectCover";
 import { BeforeAfterSlider } from "@/components/ui/BeforeAfterSlider";
-import { absoluteUrl, buildBreadcrumbJsonLd } from "@/lib/seo";
+import {buildBreadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/ui/JsonLd";
 
 interface ProjectDetailPageProps {
@@ -25,13 +26,11 @@ export async function generateMetadata({
   const project = getProjectBySlug(slug);
   if (!project) return { title: "Project not found" };
 
-  return {
-    title: project.title,
-    description: project.summary,
-    alternates: {
-      canonical: absoluteUrl(`/portfolio/${project.slug}`),
-    },
-  };
+  return pageMetadata(
+    project.title,
+    project.summary,
+    `/portfolio/${project.slug}`
+  );
 }
 
 export default async function ProjectDetailPage({
@@ -80,26 +79,19 @@ export default async function ProjectDetailPage({
       {/* Full-width cover tile (shown when cover.jpg exists) */}
       {project.media.cover && (
         <div className="bg-tile rounded-[28px] p-4 sm:p-6">
-          <div
-            className="relative w-full aspect-[16/9] rounded-[20px] overflow-hidden bg-mint"
-            style={{ viewTransitionName: `project-cover-${project.slug}` }}
-          >
-            <Image
-              src={project.media.cover}
-              alt={`${project.title} cover preview`}
-              fill
-              priority
-              sizes="(max-width: 1440px) 100vw, 1352px"
-              className="object-cover object-top"
-            />
-          </div>
+          <ProjectCover
+            project={project}
+            priority
+            imageAspect="aspect-[16/9]"
+            sizes="(max-width: 1440px) 100vw, 1352px"
+          />
         </div>
       )}
 
       {/* 2. Mint tile with facts */}
       <section
         aria-label="Project facts"
-        className="bg-mint text-ink tile-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6"
+        className="bg-mint text-ink tile-sm flex flex-wrap gap-x-12 gap-y-6 lg:justify-between"
       >
         <div className="space-y-1">
           <p className="text-[15px] text-muted">Client</p>
@@ -120,7 +112,7 @@ export default async function ProjectDetailPage({
 
         {project.year && (
           <div className="space-y-1">
-            <p className="text-[15px] text-muted">Year</p>
+            <p className="text-[15px] text-muted">Finished</p>
             <p className="text-[18px] font-semibold text-ink">{project.year}</p>
           </div>
         )}
@@ -235,7 +227,7 @@ export default async function ProjectDetailPage({
           <blockquote className="text-h2 text-tile max-w-[820px]">
             “{project.quote.text}”
           </blockquote>
-          <p className="text-[18px] text-mint">— {project.quote.author}</p>
+          <p className="text-[18px] text-mint">{project.quote.author}</p>
         </section>
       )}
 

@@ -3,21 +3,18 @@ import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { services, profile } from "@/lib/content";
 import { pagesContent } from "@/content/pages";
+import { WorkFilm } from "@/components/sections/WorkFilm";
 import { Button } from "@/components/ui/Button";
 import { JsonLd } from "@/components/ui/JsonLd";
 import {
-  absoluteUrl,
   buildBreadcrumbJsonLd,
-  buildServiceJsonLd,
-} from "@/lib/seo";
+  buildServiceJsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Services",
-  description: pagesContent.services.intro,
-  alternates: {
-    canonical: absoluteUrl("/services"),
-  },
-};
+export const metadata: Metadata = pageMetadata(
+  "Services",
+  pagesContent.services.intro,
+  "/services"
+);
 
 export default function ServicesPage() {
   const { services: copy } = pagesContent;
@@ -34,23 +31,26 @@ export default function ServicesPage() {
       <JsonLd data={jsonLd} />
       <div className="space-y-[76px]">
       {/* Hero white tile */}
-      <section className="bg-tile tile-lg space-y-6">
-        <h1 className="text-h1 text-ink max-w-[860px]">{copy.heading}</h1>
-        <p className="text-intro text-muted max-w-[680px]">{copy.intro}</p>
-        <div className="flex flex-wrap items-center gap-4 pt-2">
-          <Button href="/contact" variant="primary" size="lg">
-            {profile.copy.primaryCta}
-          </Button>
-          <Button href={profile.links.fiverr} external variant="secondary" size="lg">
-            <span>{profile.copy.secondaryCta}</span>
-            <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-          </Button>
+      <section className="bg-tile tile-lg overflow-hidden grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_330px] gap-10">
+        <div className="space-y-6 self-center">
+          <h1 className="text-h1 text-ink max-w-[860px]">{copy.heading}</h1>
+          <p className="text-intro text-muted max-w-[680px]">{copy.intro}</p>
+          <div className="flex flex-wrap items-center gap-4 pt-2">
+            <Button href="/contact" variant="primary" size="lg">
+              {profile.copy.primaryCta}
+            </Button>
+            <Button href={profile.links.fiverr} external variant="secondary" size="lg">
+              <span>{profile.copy.secondaryCta}</span>
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            </Button>
+          </div>
         </div>
+        <WorkFilm />
       </section>
 
       {/* One wide tile per service — all six */}
       <section aria-label="All services" className="space-y-[20px]">
-        {services.map((service) => (
+        {services.map((service, index) => (
           <article
             key={service.slug}
             className="bg-tile tile-lg grid grid-cols-1 lg:grid-cols-12 gap-8"
@@ -75,13 +75,15 @@ export default function ServicesPage() {
                   href={`/services/${service.slug}`}
                   className="inline-flex items-center gap-2 px-5 py-3 rounded-[14px] bg-page text-ink text-menu hover:bg-green hover:text-tile interactive-color"
                 >
-                  <span>See details for {service.title.toLowerCase()}</span>
+                  <span>More about {service.inSentence}</span>
                   <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                 </Link>
               </div>
             </div>
 
-            <div className="lg:col-span-7 bg-page rounded-[22px] p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div className={`lg:col-span-7 rounded-[20px] p-6 sm:p-8 flex flex-col justify-between gap-6 ${
+              index % 2 === 1 ? "bg-mint lg:order-first" : "bg-page"
+            }`}>
               <div className="space-y-4">
                 <h3 className="text-[20px] font-semibold text-ink">
                   What you get
@@ -149,7 +151,10 @@ export default function ServicesPage() {
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-[20px]">
           {copy.faqs.map((faq) => (
-            <div key={faq.question} className="bg-tile tile-sm space-y-3">
+            <div
+              key={faq.question}
+              className="bg-tile tile-sm space-y-3 md:last:odd:col-span-2"
+            >
               <h3 className="text-[22px] font-semibold leading-[1.25] tracking-[-0.02em] text-ink">
                 {faq.question}
               </h3>

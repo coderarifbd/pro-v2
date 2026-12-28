@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Instrument_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 import { profile } from "@/content/profile";
+import { hideEmptyBlog } from "@/lib/content";
 import { absoluteUrl, SITE_URL } from "@/lib/seo";
 import { Header } from "@/components/sections/Header";
 import { Footer } from "@/components/sections/Footer";
@@ -18,7 +19,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: profile.copy.siteTitle,
-    template: `%s — ${profile.name}`,
+    template: `%s | ${profile.name}`,
   },
   description: profile.copy.siteDescription,
   alternates: {
@@ -51,7 +52,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </a>
 
         <div className="mx-auto max-w-[1440px] px-[20px] pt-[20px]">
-          <Header />
+          <Header navigation={hideEmptyBlog(profile.navigation)} />
           <main id="main-content" className="mt-[20px]">
             {children}
           </main>

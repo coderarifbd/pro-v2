@@ -7,15 +7,13 @@ import { CopyEmailButton } from "@/components/contact/CopyEmailButton";
 import { LocalTime } from "@/components/contact/LocalTime";
 import { TrustLine } from "@/components/ui/TrustLine";
 import { JsonLd } from "@/components/ui/JsonLd";
-import { absoluteUrl, buildBreadcrumbJsonLd } from "@/lib/seo";
+import { buildBreadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: contactPageContent.intro,
-  alternates: {
-    canonical: absoluteUrl("/contact"),
-  },
-};
+export const metadata: Metadata = pageMetadata(
+  "Contact",
+  contactPageContent.intro,
+  "/contact"
+);
 
 export default function ContactPage() {
   const serviceOptions = [

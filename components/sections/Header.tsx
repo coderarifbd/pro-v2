@@ -5,9 +5,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { profile } from "@/content/profile";
+import type { Profile } from "@/lib/validation";
 import { Button } from "@/components/ui/Button";
 
-export function Header() {
+interface HeaderProps {
+  navigation: Profile["navigation"];
+}
+
+export function Header({ navigation }: HeaderProps) {
   const pathname = usePathname();
   const [openPathname, setOpenPathname] = useState<string | null>(null);
   const menuOpen = openPathname === pathname;
@@ -75,7 +80,7 @@ export function Header() {
             aria-label="Main navigation"
             className="hidden md:flex items-center gap-2 lg:gap-3"
           >
-            {profile.navigation.map((item) => {
+            {navigation.map((item) => {
               const active = isActive(item.href);
               return (
                 <Link
@@ -121,7 +126,7 @@ export function Header() {
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation"
-          className="fixed inset-0 z-50 bg-tile p-[20px] flex flex-col justify-between md:hidden"
+          className="fixed inset-0 z-50 bg-tile p-[20px] flex flex-col justify-between overflow-y-auto md:hidden"
         >
           <div className="flex items-center justify-between h-[72px] px-3">
             <Link
@@ -149,7 +154,7 @@ export function Header() {
             aria-label="Mobile menu links"
             className="flex flex-col gap-3 px-3 my-auto"
           >
-            {profile.navigation.map((item) => {
+            {navigation.map((item) => {
               const active = isActive(item.href);
               return (
                 <Link

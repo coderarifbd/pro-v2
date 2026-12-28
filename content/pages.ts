@@ -11,6 +11,17 @@ const pagesContentSchema = z.object({
   services: z.object({
     heading: z.string().min(1),
     intro: z.string().min(1),
+    /** Moving screenshots beside the heading. `position` picks the part of a tall screenshot, 0 (top) to 100 (bottom). */
+    film: z.object({
+      label: z.string().min(1),
+      frames: z.array(
+        z.object({
+          projectSlug: z.string().min(1),
+          image: z.enum(["cover", "full"]),
+          position: z.number().min(0).max(100),
+        })
+      ),
+    }),
     processHeading: z.string().min(1),
     processSteps: z.array(
       z.object({
@@ -34,6 +45,12 @@ const pagesContentSchema = z.object({
   about: z.object({
     heading: z.string().min(1),
     story: z.array(z.string().min(1)).min(1),
+    photoTile: z.object({
+      location: z.string().min(1),
+      ratingTitle: z.string().min(1),
+      reviews: z.string().min(1),
+      checked: z.string().min(1),
+    }),
     experienceHeading: z.string().min(1),
     skillsHeading: z.string().min(1),
     educationHeading: z.string().min(1),
@@ -48,59 +65,71 @@ const rawPagesContent: PagesContent = {
   portfolio: {
     heading: "Selected work",
     intro:
-      "Real websites, online stores and landing pages built for small businesses, speakers, real estate teams and eCommerce brands.",
+      "Websites, landing pages and a store refresh for a sauce brand, a psychologist, a crypto project, a real estate group and a credit service.",
     allFilterLabel: "All",
     nextProjectLabel: "Next project",
   },
   services: {
-    heading: "Websites, stores and fixes built to last.",
+    heading: "Better stores, faster sites, less manual work.",
     intro:
-      "I work with small businesses, coaches, authors, speakers, real estate agents, SaaS and eCommerce brands worldwide. Pick the service that fits where your website is today.",
+      "Shopify, AI automation, vibe coding, WordPress, migration and speed. Pick the one that matches what is holding your business back.",
+    film: {
+      label: "Screenshots of websites and stores I have built",
+      frames: [
+        { projectSlug: "castaway-sauce", image: "cover", position: 0 },
+        { projectSlug: "dr-todd-talks", image: "cover", position: 0 },
+        { projectSlug: "metaverse-transit-token", image: "cover", position: 0 },
+        { projectSlug: "castaway-sauce", image: "full", position: 23 },
+        { projectSlug: "kredit-report", image: "cover", position: 0 },
+        { projectSlug: "metaverse-transit-token", image: "full", position: 45 },
+        { projectSlug: "castaway-sauce", image: "full", position: 60 },
+      ],
+    },
     processHeading: "How we work together",
     processSteps: [
       {
         title: "Share what you need",
         description:
-          "Tell me about your business, your current site (if you have one) and what you want visitors to do.",
+          "Tell me about your business, your current site if you have one, and what you want visitors to do.",
       },
       {
         title: "Plan the pages and tools",
         description:
-          "We agree on the layout, platform and features before any building starts.",
+          "We agree on the layout, the platform and the features before I start building.",
       },
       {
         title: "Build and test across devices",
         description:
-          "I build your site cleanly and test every page across desktop, tablet, mobile and major browsers.",
+          "I build your site and test every page on desktop, tablet and mobile, in the major browsers.",
       },
       {
-        title: "Launch and handover",
+        title: "Launch and hand over",
         description:
-          "Your site goes live with backups, speed checks and an easy setup so you can edit content yourself.",
+          "Your site goes live with backups and a speed check, set up so you can edit the content yourself.",
       },
     ],
     faqHeading: "Common questions",
     // TODO: Add FAQs about typical delivery time, number of revisions, and payment milestones once confirmed.
     faqs: [
       {
-        question: "What platforms do you work with?",
+        question: "I am not sure which service I need. What now?",
         answer:
-          "I build websites with WordPress and Elementor Pro, set up and customize WooCommerce stores, refresh Shopify stores, build ClickFunnels funnels and work with Webflow.",
+          "Send me your link and tell me what is bothering you. I will tell you what I would do first, even if it is a small fix.",
       },
       {
-        question: "Do you build websites on Wix?",
+        question: "Shopify or WordPress?",
         answer:
-          "No. I move existing websites away from Wix and rebuild them cleanly in WordPress so you own your site and can grow without limits.",
+          "Shopify if you mainly sell products. WordPress if you mainly publish pages and articles, or want full control over hosting. Custom code if neither fits.",
+      },
+      {
+        question: "Is code written with AI safe to use?",
+        answer:
+          "It needs the same checks as any other code. I test it on real screens, fix what breaks and hand over the full code, so you are never locked in.",
       },
       {
         question: "Can you work from a Figma or PSD design?",
         answer:
-          "Yes. If you already have a Figma or PSD design, I convert it into a responsive WordPress and Elementor website.",
-      },
-      {
-        question: "Can you help with a small bug or slow WordPress site?",
-        answer:
-          "Yes. I fix WordPress, PHP, CSS and WooCommerce bugs, remove malware, set up backups and improve speed and Core Web Vitals.",
+          "Yes. I turn finished designs into working pages that you can edit.",
       },
       {
         question: "Where are you based and which languages do you speak?",
@@ -110,18 +139,25 @@ const rawPagesContent: PagesContent = {
   },
   reviews: {
     heading: "What clients say",
-    intro: `Every review below is copied word for word from Fiverr, where I hold a ${profile.fiverr.rating} rating across ${profile.fiverr.reviewCount} reviews.`,
+    intro: `These are copied word for word from Fiverr, spelling included. My rating there is ${profile.fiverr.rating} from ${profile.fiverr.reviewCount} reviews.`,
     fiverrCta: `Read all ${profile.fiverr.reviewCount} reviews on Fiverr`,
   },
   about: {
-    heading: "Hi, I'm Ariful Islam.",
+    heading: "Hi, I’m Ariful Islam.",
     story: [
-      `I am a WordPress developer and Elementor expert based in ${profile.location}, working with clients worldwide since ${profile.freelancingSince}.`,
-      `Over the years on Fiverr, I have become a ${profile.fiverr.level} with a ${profile.fiverr.rating} rating from ${profile.fiverr.reviewCount} reviews (${profile.fiverr.fiveStarCount} of them five-star).`,
-      "I work directly with small businesses, coaches, authors, speakers, real estate agents, SaaS teams and eCommerce brands. When you hire me, you talk to the person building your site.",
+      `I am a Shopify and WordPress developer based in ${profile.location}. I have worked with clients worldwide since ${profile.freelancingSince}.`,
+      `On Fiverr I am a ${profile.fiverr.level}. My rating is ${profile.fiverr.rating} from ${profile.fiverr.reviewCount} reviews, and ${profile.fiverr.fiveStarCount} of those are five-star.`,
+      "Today I help small brands in six ways: Shopify stores, AI automation, vibe coding, WordPress, platform migration and speed optimization. I use AI coding tools to build faster, and I check the work myself before you see it.",
+      "When you hire me, you talk directly to the person building your site.",
     ],
+    photoTile: {
+      location: `Based in ${profile.location}`,
+      ratingTitle: "Top Rated on Fiverr",
+      reviews: `${profile.fiverr.reviewCount} reviews`,
+      checked: `Checked ${profile.fiverr.checkedDate}`,
+    },
     experienceHeading: "Experience",
-    skillsHeading: "Skills by area",
+    skillsHeading: "What I work with",
     educationHeading: "Education",
     certificatesHeading: "Certificates",
     languagesHeading: "Languages",

@@ -18,6 +18,7 @@ function ReviewCard({ review }: { review: Review }) {
       <div className="space-y-4">
         <div
           className="flex items-center gap-1"
+          role="img"
           aria-label={`${review.rating} out of 5 stars`}
         >
           {Array.from({ length: review.rating }).map((_, idx) => (
@@ -59,7 +60,7 @@ export function HomeReviewStrip({ reviews }: HomeReviewStripProps) {
             href="/reviews"
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[14px] bg-tile text-ink text-menu hover:bg-mint interactive-color"
           >
-            <span>See all reviews</span>
+            <span>More reviews</span>
             <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
           </Link>
           <a

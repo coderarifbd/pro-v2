@@ -36,7 +36,7 @@ All content is validated with Zod (`lib/validation.ts`). If a required field is 
 1. Create a new `.mdx` file in `content/projects/<slug>.mdx` (copy `content/projects/castaway-sauce.mdx` as a template).
 2. Required frontmatter fields: `slug`, `title`, `summary`, `client`, `type`, `category` (`WordPress`, `Shopify`, or `Landing page`), `platform` (array), `visible` (`true` / `false`), and `order` (integer). Optional: `year`, `liveUrl`, `quote`.
 3. Add images under `public/projects/<slug>/`:
-   - `cover.jpg` — shown on Home, `/portfolio`, and the project header.
+   - `cover.jpg` — shown on Home, `/portfolio`, and the project header. Until it exists, a text cover with the project summary is shown.
    - `full.jpg` — automatically enables the scrollable browser frame on `/portfolio/<slug>`.
    - `mobile.jpg` — automatically enables the mobile preview column.
    - `before.jpg` — automatically enables the keyboard-accessible Before & After slider.
@@ -54,7 +54,9 @@ All content is validated with Zod (`lib/validation.ts`). If a required field is 
 4. Published posts automatically appear on `/blog`, `/blog/<slug>`, the Home `"Latest posts"` section, `/sitemap.xml`, and `/rss.xml`.
 
 ### Add permanent redirects
-Edit `lib/redirects.ts` to add or update 301 redirects from old WordPress URLs. `next.config.ts` loads directly from that file.
+Edit `lib/redirects.ts` to add or update redirects from old WordPress URLs. `next.config.ts` loads directly from that file. Old post URLs go to `/blog` temporarily and switch to the post with a permanent redirect once it has `published: true`.
+
+The Blog link stays out of the menu, footer and sitemap until at least one post is published.
 
 ### Update profile details (WhatsApp, reply time, experience)
 Edit `content/profile.ts`:

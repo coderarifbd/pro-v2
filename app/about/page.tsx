@@ -1,24 +1,19 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight, Check, MapPin, Star } from "lucide-react";
 import { getVisibleExperience, profile } from "@/lib/content";
 import { pagesContent } from "@/content/pages";
 import { Button } from "@/components/ui/Button";
-import { TrustLine } from "@/components/ui/TrustLine";
 import { JsonLd } from "@/components/ui/JsonLd";
 import {
-  absoluteUrl,
   buildBreadcrumbJsonLd,
-  buildPersonJsonLd,
-} from "@/lib/seo";
+  buildPersonJsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: pagesContent.about.story[0],
-  alternates: {
-    canonical: absoluteUrl("/about"),
-  },
-};
+export const metadata: Metadata = pageMetadata(
+  "About",
+  pagesContent.about.story.slice(0, 2).join(" "),
+  "/about"
+);
 
 export default function AboutPage() {
   const { about } = pagesContent;
@@ -36,14 +31,16 @@ export default function AboutPage() {
     <>
       <JsonLd data={jsonLd} />
       <div className="space-y-[76px]">
-      {/* Story tile beside photo tile (max 160px per Section 7) */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-[20px]">
-        <div className="lg:col-span-8 bg-tile tile-lg space-y-6">
+      {/* Story tile beside photo tile */}
+      <section className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_310px] xl:grid-cols-[minmax(0,1fr)_350px] gap-[20px]">
+        <div className="bg-tile tile-lg flex flex-col justify-between gap-6">
+          <div className="space-y-6">
           <h1 className="text-h1 text-ink">{about.heading}</h1>
-          <div className="space-y-4 text-intro text-muted max-w-[680px]">
+          <div className="space-y-4 text-intro text-muted max-w-[760px]">
             {about.story.map((paragraph, index) => (
               <p key={index}>{paragraph}</p>
             ))}
+          </div>
           </div>
           <div className="flex flex-wrap items-center gap-4 pt-2">
             <Button href="/contact" variant="primary" size="lg">
@@ -61,24 +58,57 @@ export default function AboutPage() {
           </div>
         </div>
 
-        <div className="lg:col-span-4 bg-mint text-ink tile-lg flex flex-col justify-between gap-6">
-          <div className="relative w-[160px] h-[160px] rounded-[24px] bg-tile overflow-hidden">
+        <div className="bg-mint text-ink rounded-[28px] overflow-hidden p-5 flex flex-col justify-end sm:max-lg:flex-row sm:gap-5">
+          {/* Mobile: the photo runs to the tile edges, cut off at the card.
+              Tablet and desktop: it sits in its own white box. */}
+          <div className="relative aspect-[100/82] -mx-5 sm:shrink-0 sm:rounded-[20px] sm:overflow-hidden sm:bg-tile sm:max-lg:m-0 sm:max-lg:w-[280px] sm:max-lg:self-stretch sm:max-lg:aspect-auto lg:mx-0 lg:my-auto lg:aspect-square">
             <Image
               src={profile.photo}
               alt={profile.photoAlt}
               fill
               priority
-              sizes="160px"
+              sizes="(max-width: 639px) 100vw, 320px"
               className="object-cover object-top"
             />
           </div>
 
-          <div className="space-y-3">
-            <p className="text-tile-title text-ink">{profile.name}</p>
-            <p className="text-[16px] text-muted">
-              Based in {profile.location} · Handle: @{profile.handle}
-            </p>
-            <TrustLine showCheckedDate />
+          <div className="relative bg-tile -mx-5 -mb-5 p-6 lg:p-4 space-y-5 sm:m-0 sm:rounded-[20px] sm:max-lg:flex-1">
+            <div className="space-y-1.5">
+              <p className="text-tile-title text-ink">{profile.name}</p>
+              <p className="text-[17px] font-medium leading-[1.35] text-balance text-green">
+                {profile.jobTitle}
+              </p>
+              <p className="flex items-center gap-2 text-[16px] text-muted">
+                <MapPin className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>{about.photoTile.location}</span>
+              </p>
+            </div>
+
+            <a
+              href={profile.fiverr.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block space-y-2 rounded-[14px] bg-page p-4 text-ink hover:bg-mint interactive-color"
+            >
+              <span className="flex items-center gap-2 whitespace-nowrap">
+                <Star className="w-5 h-5 shrink-0 fill-green text-green" aria-hidden="true" />
+                <span className="text-[36px] font-semibold leading-none tracking-[-0.04em]">
+                  {profile.fiverr.rating}
+                </span>
+                <span className="text-[16px] text-muted">
+                  {about.photoTile.reviews}
+                </span>
+                <ArrowUpRight className="w-5 h-5 shrink-0 ml-auto" aria-hidden="true" />
+              </span>
+              <span className="block">
+                <span className="block text-[16px] font-semibold leading-[1.35]">
+                  {about.photoTile.ratingTitle}
+                </span>
+                <span className="block text-[15px] leading-[1.35] text-muted">
+                  {about.photoTile.checked}
+                </span>
+              </span>
+            </a>
           </div>
         </div>
       </section>
@@ -147,18 +177,46 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Education, Certificates, Languages */}
+      {/* Education, languages, certificates */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-[20px]">
-        <div className="lg:col-span-7 bg-tile tile-lg space-y-5">
-          <h2 className="text-h2 text-ink">{about.certificatesHeading}</h2>
-          <ul className="space-y-3">
+        <div className="lg:col-span-7 bg-tile tile-sm space-y-4">
+          <h2 className="text-tile-title text-ink">{about.educationHeading}</h2>
+          {profile.education.map((edu) => (
+            <div key={edu.degree} className="space-y-1">
+              <p className="text-[18px] font-semibold text-ink">{edu.degree}</p>
+              <p className="text-[16px] text-muted">
+                {edu.institution}, {edu.year}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div className="lg:col-span-5 bg-mint tile-sm space-y-4">
+          <h2 className="text-tile-title text-ink">{about.languagesHeading}</h2>
+          <ul className="flex flex-wrap gap-2.5">
+            {profile.languages.map((language) => (
+              <li
+                key={language}
+                className="px-4 py-2 rounded-[14px] bg-tile text-[16px] font-medium text-ink"
+              >
+                {language}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="lg:col-span-12 bg-tile tile-sm space-y-5">
+          <h2 className="text-tile-title text-ink">
+            {about.certificatesHeading}
+          </h2>
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {profile.certificates.map((cert) => (
               <li
                 key={`${cert.title}-${cert.year}`}
-                className="flex flex-wrap items-baseline justify-between gap-2 rounded-[16px] bg-page px-5 py-4"
+                className="flex items-baseline justify-between gap-4 rounded-[16px] bg-page px-5 py-4 md:last:odd:col-span-2"
               >
                 <div className="space-y-0.5">
-                  <p className="text-[18px] font-semibold text-ink">
+                  <p className="text-[18px] font-semibold leading-[1.3] text-ink">
                     {cert.title}
                   </p>
                   <p className="text-[16px] text-muted">{cert.issuer}</p>
@@ -169,40 +227,6 @@ export default function AboutPage() {
               </li>
             ))}
           </ul>
-        </div>
-
-        <div className="lg:col-span-5 flex flex-col gap-[20px]">
-          <div className="bg-tile tile-sm space-y-4">
-            <h2 className="text-tile-title text-ink">
-              {about.educationHeading}
-            </h2>
-            {profile.education.map((edu) => (
-              <div key={edu.degree} className="space-y-1">
-                <p className="text-[18px] font-semibold text-ink">
-                  {edu.degree}
-                </p>
-                <p className="text-[16px] text-muted">
-                  {edu.institution} · {edu.year}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <div className="bg-mint tile-sm space-y-4">
-            <h2 className="text-tile-title text-ink">
-              {about.languagesHeading}
-            </h2>
-            <div className="flex flex-wrap gap-2.5">
-              {profile.languages.map((language) => (
-                <span
-                  key={language}
-                  className="px-4 py-2 rounded-[14px] bg-tile text-[16px] font-medium text-ink"
-                >
-                  {language}
-                </span>
-              ))}
-            </div>
-          </div>
         </div>
       </section>
     </div>

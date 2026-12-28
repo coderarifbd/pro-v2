@@ -8,6 +8,7 @@ export const navItemSchema = z.object({
 export const profileSchema = z.object({
   name: z.string().min(1),
   handle: z.string().min(1),
+  jobTitle: z.string().min(1),
   location: z.string().min(1),
   timezone: z.string().min(1),
   photo: z.string().min(1),
@@ -88,13 +89,17 @@ export const serviceFaqSchema = z.object({
 export const serviceSchema = z.object({
   slug: z.string().min(1),
   title: z.string().min(1),
+  /** The title as it reads mid-sentence, e.g. "moving to WordPress" */
+  inSentence: z.string().min(1),
   shortDescription: z.string().min(1),
   whoItIsFor: z.string().min(1),
   problem: z.string().min(1),
   deliverables: z.array(z.string().min(1)).min(1),
   platforms: z.array(z.string().min(1)).min(1),
+  relatedHeading: z.string().min(1).optional(),
   relatedProjectSlugs: z.array(z.string().min(1)),
-  featuredReviewClient: z.string().min(1),
+  /** Leave out when no review matches this service */
+  featuredReviewClient: z.string().min(1).optional(),
   faqs: z.array(serviceFaqSchema),
 });
 
@@ -175,10 +180,36 @@ export const homeContentSchema = z.object({
     }),
     photoTile: z.object({
       role: z.string().min(1),
+      tagline: z.string().min(1),
+      badge: z.string().min(1),
       meta: z.string().min(1),
     }),
   }),
   sections: z.object({
+    process: z.object({
+      heading: z.string().min(1),
+      ctaLabel: z.string().min(1),
+    }),
+    spotlight: z.object({
+      projectSlug: z.string().min(1),
+      heading: z.string().min(1),
+      body: z.string().min(1),
+      quote: z.string().min(1),
+      quoteAuthor: z.string().min(1),
+      imageAlt: z.string().min(1),
+      ctaLabel: z.string().min(1),
+    }),
+    faq: z.object({
+      heading: z.string().min(1),
+      items: z
+        .array(
+          z.object({
+            question: z.string().min(1),
+            answer: z.string().min(1),
+          })
+        )
+        .min(1),
+    }),
     recentWork: z.object({
       heading: z.string().min(1),
       ctaLabel: z.string().min(1),
@@ -226,13 +257,13 @@ export const contactFormSchema = z.object({
           return false;
         }
       },
-      { message: "Please enter a valid website URL or leave this blank." }
+      { message: "Please check this web address, or leave it blank." }
     ),
-  service: z.string().trim().min(1, "Please pick what you need help with."),
+  service: z.string().trim().min(1, "Please pick one, or choose “Not sure yet”."),
   message: z
     .string()
     .trim()
-    .min(10, "Please tell me a little more about your project (at least 10 characters).")
+    .min(10, "Please add a little more about your project (at least 10 characters).")
     .max(5000, "Message is too long (maximum 5000 characters)."),
   company: z.string().optional(),
 });

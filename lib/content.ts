@@ -130,4 +130,11 @@ export function getVisibleExperience() {
   return profile.experience.filter((item) => item.visible);
 }
 
+/** Leaves the blog out of menus until at least one post is published. */
+export function hideEmptyBlog<T extends { href: string }>(links: T[]): T[] {
+  return getPosts().length > 0
+    ? links
+    : links.filter((link) => link.href !== "/blog");
+}
+
 export { profile, services, homeServices, reviews, homeContent };
